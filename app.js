@@ -253,6 +253,17 @@
               </div>
             `
             : '';
+        const imageHtml =
+          item.image && item.image.src
+            ? `
+              <figure class="faq-figure">
+                <a href="${escapeHtml(item.image.src)}" target="_blank" rel="noopener noreferrer" title="点击查看大图">
+                  <img src="${escapeHtml(item.image.src)}" alt="${escapeHtml(item.image.alt || item.title)}" loading="lazy" />
+                </a>
+                ${item.image.caption ? `<figcaption class="faq-figcaption">${escapeHtml(item.image.caption)}</figcaption>` : ''}
+              </figure>
+            `
+            : '';
         const notesHtml =
           item.notes && item.notes.length
             ? `
@@ -309,6 +320,7 @@
                     <ol class="steps-list">${stepsHtml}</ol>
                   </div>
                   ${codeHtml}
+                  ${imageHtml}
                   ${notesHtml}
                   <div class="faq-footer">
                     <div class="tag-list">${tagsHtml}</div>
