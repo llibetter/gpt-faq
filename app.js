@@ -99,6 +99,7 @@
       item.title,
       item.summary,
       ...(item.steps || []),
+      item.code ? `${item.code.label || ''} ${item.code.content || ''}` : '',
       ...(item.notes || []),
       ...(item.tags || []),
       getCategoryLabel(item.category),
@@ -240,6 +241,18 @@
         const stepsHtml = (item.steps || [])
           .map((step) => `<li>${highlightText(step, state.query)}</li>`)
           .join('');
+        const codeHtml =
+          item.code && item.code.content
+            ? `
+              <div class="code-box">
+                <div class="code-header">
+                  <span>${escapeHtml(item.code.label || item.code.lang || '配置片段')}</span>
+                  <button type="button" class="code-copy-btn" data-copy-code="${escapeHtml(item.id)}">复制配置</button>
+                </div>
+                <pre class="code-pre"><code>${highlightText(item.code.content, state.query)}</code></pre>
+              </div>
+            `
+            : '';
         const notesHtml =
           item.notes && item.notes.length
             ? `
@@ -295,6 +308,7 @@
                     <div class="section-heading">排查与操作</div>
                     <ol class="steps-list">${stepsHtml}</ol>
                   </div>
+                  ${codeHtml}
                   ${notesHtml}
                   <div class="faq-footer">
                     <div class="tag-list">${tagsHtml}</div>
@@ -420,6 +434,22 @@
     });
 
     els.faqList.addEventListener('click', (e) => {
+      const copyCodeBtn = e.target.closest('.code-copy-btn');
+      if (copyCodeBtn) {
+        const target = state.data.items.find((i) => i.id === copyCodeBtn.dataset.copyCode);
+        if (target && target.code && target.code.content) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(target.code.content)
+              .then(() => showToast('已复制配置代码'))
+              .catch(() => fallbackCopy(target.code.content));
+          } else {
+            fallbackCopy(target.code.content);
+          }
+        }
+        return;
+      }
+
       const copyBtn = e.target.closest('.copy-link-btn');
       if (copyBtn) {
         copyAnchorLink(copyBtn.dataset.copyId);

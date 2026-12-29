@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "GPT 使用问题与避坑手册",
-    "subtitle": "长期持续维护的 ChatGPT / GPT 实用问题速查。遇到新坑或规则变化，欢迎到 X 置顶帖评论区留言。",
+    "subtitle": "长期持续维护的 ChatGPT / GPT & Codex 实用问题速查。遇到新坑或规则变化，欢迎到 X 置顶帖评论区留言。",
     "authorName": "硅基大鹅",
     "authorHandle": "@SiliconGooseX",
     "authorUrl": "https://x.com/SiliconGooseX",
@@ -10,11 +10,38 @@
     "lastUpdated": "2026-12-29"
   },
   "categories": [
-    { "id": "quota", "label": "额度与模型" },
+    { "id": "codex", "label": "Codex 与网络" },
     { "id": "account", "label": "账号与登录" },
     { "id": "billing", "label": "订阅与支付" },
-    { "id": "features", "label": "功能与提效" },
-    { "id": "privacy", "label": "隐私与数据" }
+    { "id": "features", "label": "功能与提效" }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "codex-session-timeout-proxy",
+      "category": "codex",
+      "title": "Codex 每次开新会话先 timeout，reconnecting 5 次后才正常回复",
+      "summary": "网络未走系统代理导致的直连超时。在用户全局 config.toml 末尾启用 respect_system_proxy = true 即可解决。",
+      "badge": "网络",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "打开 Codex 用户全局配置文件：Windows 路径为 %USERPROFILE%\\.codex\\config.toml（即 C:\\Users\\<你的用户名>\\.codex\\config.toml，把 %USERPROFILE%\\.codex 直接贴进资源管理器地址栏即可直达）；macOS / Linux 为 ~/.codex/config.toml。",
+        "用记事本或任意文本编辑器打开 config.toml，在文件末尾添加下方配置（若文件里已存在 [features] 段，直接把第二行追加到已有 [features] 下即可）。",
+        "保存文件后，完全退出并重新启动 Codex，再开新会话测试。"
+      ],
+      "code": {
+        "lang": "toml",
+        "label": "%USERPROFILE%\\.codex\\config.toml（macOS / Linux: ~/.codex/config.toml）",
+        "content": "[features]\nrespect_system_proxy = true"
+      },
+      "notes": [
+        "不要在同一个 config.toml 里重复写两个 [features] 表头，否则 TOML 解析会报错。",
+        "注意字段名是单数 respect_system_proxy，不要误写成复数。",
+        "该配置只认用户全局 config.toml，写在单个项目目录下的 .codex/config.toml 里不会生效。"
+      ],
+      "tags": ["Codex", "timeout", "reconnecting", "系统代理", "config.toml"],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "xUrl": ""
+    }
+  ]
 }
