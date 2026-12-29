@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "GPT 使用问题与避坑手册",
+    "subtitle": "长期持续维护的 ChatGPT 常见问题速查，每条均核对 OpenAI 官方文档。遇到新坑或规则变化，欢迎到 X 置顶帖评论区留言。",
+    "authorName": "硅基大鹅",
+    "authorHandle": "@SiliconGooseX",
+    "authorUrl": "https://x.com/SiliconGooseX",
+    "pinnedPostUrl": "",
+    "repoUrl": "https://github.com/llibetter/gpt-faq",
+    "lastUpdated": "2026-12-29"
+  },
+  "categories": [
+    { "id": "quota", "label": "额度与模型" },
+    { "id": "account", "label": "账号与登录" },
+    { "id": "billing", "label": "订阅与支付" },
+    { "id": "features", "label": "功能与提效" },
+    { "id": "privacy", "label": "隐私与数据" }
+  ],
+  "items": [
+    {
+      "id": "quota-codex-shared",
+      "category": "quota",
+      "title": "为什么 ChatGPT 突然提示额度用完？原来它和 Codex 共用额度",
+      "summary": "Plus、Pro、Business 套餐下，ChatGPT 与 Codex 共用同一份使用额度；高思考深度消耗更快，用完可切回 Instant 继续对话。",
+      "badge": "高频",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "打开 ChatGPT 的 Settings > Usage，查看当前剩余额度百分比以及下一次自动重置时间。",
+        "如果正在使用 Codex（网页、桌面端或 CLI），注意它和 ChatGPT 走的是同一个共享额度池，跑重度代码任务会很快吃掉聊天额度。",
+        "在输入框的模型选择器里调低思考深度（Reasoning level），日常简单问答不必一直开高推理档位。",
+        "触发共享上限后，可以在提示里看重置时间，或者先切到其他可用模型；Plus / Pro / Business 用户仍可开新对话使用 Instant。"
+      ],
+      "notes": [
+        "触及使用上限不代表账号被封或被降权，订阅状态也不会受影响。",
+        "OpenAI 官方客服无法手动帮你提前重置 ChatGPT 或 Codex 额度，只能切换可用模型或等待自动刷新。",
+        "如果在 Free 免费版触及上限，升级到 Plus 或 Pro 后额度会立即重置。"
+      ],
+      "tags": ["额度", "Codex", "模型限制", "Usage", "Instant"],
+      "sourceLabel": "OpenAI 官方文档：ChatGPT & Codex 共享额度与模型选择",
+      "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits",
+      "xUrl": ""
+    },
+    {
+      "id": "feature-custom-gpt-retired",
+      "category": "features",
+      "title": "以前常用的 Custom GPT 突然消失，或者打开显示 Not Found",
+      "summary": "OpenAI 已于 2026 年 12 月 11 日起对全套餐退役 Custom GPT；日常复用指令和资料改用 Projects，带外部连接改用 Plugins。",
+      "badge": "2026.12 变化",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "确认自己账号的退役状态：标准退役时间为 2026 年 12 月 11 日 18:00 UTC（北京时间 12 月 12 日 02:00），生效后旧 GPT 会从侧边栏消失。",
+        "如果你原本只是用 Custom GPT 固定一套提示词 + 参考资料，直接新建一个 ChatGPT Project（项目），把指令和文件搬进 Project settings 即可替代。",
+        "如果你是企业/延期白名单工作区用户且仍能看到迁移入口，可前往 My GPTs 选择 Migrate to plugin（仅迁移已发布的最新版本，草稿不会迁移）。",
+        "如果用的是别人公开的 GPT，需去原作者主页看其是否已发布对应的 Plugin 替代链接。"
+      ],
+      "notes": [
+        "2026 年 12 月 11 日后，界面内迁移入口仅对获批延期的客户保留；Enterprise 管理员可通过 ChatGPT Admin plugin 迁移至 2027 年 2 月 28 日。",
+        "未迁移的旧 GPT 链接会直接返回 Not Found；Custom GPT 的语音功能已于 12 月 11 日统一停止。",
+        "仅拥有他人 GPT 使用权限的人无法执行迁移，只有创建者或企业管理员可以迁移。"
+      ],
+      "tags": ["Custom GPT", "退役", "Not Found", "Projects", "Plugins"],
+      "sourceLabel": "OpenAI 官方文档：Custom GPT 退役与迁移 FAQ",
+      "sourceUrl": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "xUrl": ""
+    },
+    {
+      "id": "login-wrong-auth",
+      "category": "account",
+      "title": "登录报错 \"There is already a user with email…\" 或 \"Wrong authentication method\"",
+      "summary": "你现在选的登录方式和当初注册时用的方式不一致；用 Apple「隐藏邮件地址」注册的账号最容易踩这个坑。",
+      "badge": "高频",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "回想当初注册账号时的入口，按顺序逐个尝试 4 种方式：邮箱+密码、Continue with Google、Continue with Microsoft、Continue with Apple。",
+        "如果当初点的是 Continue with Google，就不要在邮箱框里手输同一个 Gmail 再输密码，直接点 Google 登录按钮。",
+        "如果当初用 Apple 登录并开启了「隐藏邮件地址」，账号实际绑定的是 @privaterelay.appleid.com 中转邮箱，必须继续用同一个 Apple ID 点 Continue with Apple 登录。"
+      ],
+      "notes": [
+        "出现这个提示并不代表账号丢失，只是认证通道对不上，切回原登录方式就能直接进去。",
+        "如果你是公司/学校邮箱并遇到 Personal ChatGPT access is blocked，说明组织管理员屏蔽了该域名的个人工作区，聊天数据未被删除，可联系管理员确认或及时导出个人数据。"
+      ],
+      "tags": ["登录报错", "Apple 隐藏邮箱", "Google 登录", "Wrong authentication method"],
+      "sourceLabel": "OpenAI 官方文档：为什么无法登录 ChatGPT",
+      "sourceUrl": "https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt",
+      "xUrl": ""
+    },
+    {
+      "id": "login-cloudflare-loop",
+      "category": "account",
+      "title": "网页端卡死在 Cloudflare 无限转圈，或提示 \"Something went wrong\"",
+      "summary": "先查官方状态页排除宕机；网页卡验证优先切/停代理并关拦截插件，Android 端报错常是 Google Play Store 版本太旧。",
+      "badge": "排查",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "先打开 status.openai.com 确认官方没有正在发生的服务故障，遇到泛化报错先等至少 60 秒再重试。",
+        "卡在 Cloudflare 无限验证（Checking your browser…）：临时暂停或更换个人 VPN / 代理节点后刷新页面。",
+        "登录按钮点不动或跳转失败：开一个浏览器无痕窗口测试，并临时关闭广告拦截/Cookie 管理插件，确保放行 chatgpt.com、auth.openai.com、help.openai.com 的 Cookie。",
+        "Android 手机端登录报 Something went wrong：打开 Google Play Store → 点右上角头像 → Settings > About → Update Play Store，更新完等几分钟再重新登录 ChatGPT。"
+      ],
+      "notes": [
+        "官方优先建议在桌面端浏览器完成首次登录排查，排除旧版移动端或浏览器插件干扰。",
+        "不要短时间内反复高频狂点登录，容易触发更严格的人机校验。"
+      ],
+      "tags": ["Cloudflare", "Something went wrong", "VPN", "代理", "Android", "Cookie"],
+      "sourceLabel": "OpenAI 官方文档：ChatGPT 登录故障排查",
+      "sourceUrl": "https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt",
+      "xUrl": ""
+    },
+    {
+      "id": "billing-card-declined",
+      "category": "billing",
+      "title": "开通订阅或续费时银行卡被拒（Card Declined）怎么排查",
+      "summary": "最常见原因集中在三类：账单邮编/发卡地区不匹配、银行默认拦截跨境线上扣款、浏览器拦掉了 3D Secure 验证弹窗。",
+      "badge": "高频",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "核对卡号、有效期、CVC 安全码以及账单地址邮编（ZIP / Postal Code）完全准确，且卡内余额或额度充足。",
+        "确认该付款卡的签发银行位于 OpenAI 支持的国家/地区列表中（非支持地区发行的卡会直接被拒）。",
+        "付款前关闭浏览器广告拦截和弹窗拦截插件，必要时暂时关闭代理，避免银行的 3D Secure / SCA 二次验证窗口弹不出来导致超时拒付。",
+        "若以上都正常仍被拒，直接联系发卡行放行 OpenAI 的线上/跨境商户扣款。"
+      ],
+      "notes": [
+        "API 充值明确不支持预付卡（Prepaid Card），只能用标准信用卡或借记卡。",
+        "如果扣款页超时但银行端显示一笔待处理（Pending）预授权，先查订单确认邮件或状态，不要立刻重复点击支付。"
+      ],
+      "tags": ["绑卡失败", "Card Declined", "续费", "3D Secure", "预付卡"],
+      "sourceLabel": "OpenAI 官方文档：为什么信用卡会被拒",
+      "sourceUrl": "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined",
+      "xUrl": ""
+    },
+    {
+      "id": "billing-cancel-store",
+      "category": "billing",
+      "title": "怎么彻底取消订阅？小心「删号了但还在自动扣费」",
+      "summary": "原则是在哪买的在哪退：Apple App Store 和 Google Play 的订阅必须去应用商店里取消，删 OpenAI 账号或删卡都不会自动停扣。",
+      "badge": "避坑",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "先确认你的付费渠道：chatgpt.com 网页端直充、Apple App Store 订阅，还是 Google Play 订阅。",
+        "网页端订阅：在 chatgpt.com 的账号订阅管理里取消；如果登不上原账号，需联系 OpenAI Support 并注明购买平台。",
+        "Apple / Google Play 订阅：必须分别前往 iPhone「设置 → Apple ID → 订阅」或 Google Play「付款和订阅 → 订阅」中手动取消。"
+      ],
+      "notes": [
+        "注销 OpenAI 账号只会停止 ChatGPT 网页端直收的订阅，不会自动取消 Apple 或 Google Play 代扣的订阅。",
+        "在后台单纯移除付款方式（Removing a payment method）也不会自动取消续费或撤销已有账单。",
+        "从 Plus / Pro 降级切换到 ChatGPT Go 不会退还当期已付费用。"
+      ],
+      "tags": ["取消订阅", "自动扣费", "App Store", "Google Play", "注销账号"],
+      "sourceLabel": "OpenAI 官方文档：取消 ChatGPT 订阅",
+      "sourceUrl": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
+      "xUrl": ""
+    },
+    {
+      "id": "feature-projects-limits",
+      "category": "features",
+      "title": "Projects（项目）的文件上限、记忆隔离和定时任务坑",
+      "summary": "项目数量不限，但单项目文件数按套餐分 5 / 25 / 40 档；共享项目会锁定隔离记忆，且项目里的定时任务读不到项目文件。",
+      "badge": "实用",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "新建项目时可把长期复用的自定义指令、参考资料和相关对话集中放到一起；单次上传最多同时选 10 个文件。",
+        "单项目总文件上限：Free 最多 5 个，Go / Plus 最多 25 个，Pro / Business / Enterprise / Edu 最多 40 个。",
+        "在项目设置中可以切换「默认记忆」或「仅项目内记忆（Project-only memory）」，做不同客户或垂直主题时建议开仅项目内记忆防串台。"
+      ],
+      "notes": [
+        "共享项目（Shared projects）会自动锁定为「仅项目内记忆」且无法切回默认记忆，不会读取各成员在项目外的个人全局记忆或自定义指令。",
+        "很容易踩空的限制：在项目里创建的定时任务（Scheduled tasks）无法访问该项目里上传或保存的文件。",
+        "自定义指令字数上限也按套餐区分，例如 Free 与 Go 最多保存 1,500 字符。"
+      ],
+      "tags": ["Projects", "项目", "文件上限", "Memory", "定时任务"],
+      "sourceLabel": "OpenAI 官方文档：Projects in ChatGPT",
+      "sourceUrl": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+      "xUrl": ""
+    },
+    {
+      "id": "privacy-opt-out-training",
+      "category": "privacy",
+      "title": "怎么关掉「拿我的对话训练模型」？还有一个容易漏掉的例外",
+      "summary": "在 Settings > Data controls 关闭 Improve the model for everyone 即可覆盖 ChatGPT 与 Codex；但点过赞/踩反馈的对话仍可能被用于训练。",
+      "badge": "隐私",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "进入 ChatGPT 的 Settings > Data controls，关闭「Improve the model for everyone」开关。",
+        "或者前往 OpenAI Privacy Portal 选择「Do not train on my content」，两个入口二选一即可，不需要重复操作，关闭后对后续新产生的 ChatGPT 对话和 Codex 任务均生效。",
+        "涉及一次性敏感内容、不想进历史记录也不想写入 Memory 时，开新对话直接切换为 Temporary chat（临时对话）。"
+      ],
+      "notes": [
+        "极易忽略的例外：就算你关了训练开关，只要你给某条回复点了点赞/点踩（thumbs up / down）反馈，这整段关联对话依然可能被用来训练模型。",
+        "临时对话（Temporary chat）在保持临时状态时不会更新记忆或进入历史记录，但如果你手动点了「保存」，它会立刻转为普通对话并遵循你的常规记忆与数据设置。"
+      ],
+      "tags": ["隐私", "模型训练", "Data controls", "Temporary chat", "临时对话"],
+      "sourceLabel": "OpenAI 官方文档：数据如何用于改进模型",
+      "sourceUrl": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "xUrl": ""
+    },
+    {
+      "id": "privacy-export-data",
+      "category": "privacy",
+      "title": "怎么导出全部 ChatGPT 聊天记录？一直没收到邮件怎么办",
+      "summary": "导出邮件最长可能需要 7 天送达；下载链接必须在原账号登录态下打开，若账号登不上去可直接走 Privacy Portal 申请。",
+      "badge": "实用",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "在 ChatGPT 设置的数据控制中提交数据导出请求，提交后耐心等待邮件（官方说明最长可能需要 7 天）。",
+        "没看到邮件时，先翻一下绑定邮箱的垃圾邮件和推广邮件文件夹，不要在处理期间反复提交新请求。",
+        "点击邮件里的下载链接时，确认当前浏览器登录的就是当初发起导出的同一个 OpenAI 账号与工作区。"
+      ],
+      "notes": [
+        "如果下载下来的 ZIP 损坏或解压失败，确认文件已完整下完；仍不行时可通过 OpenAI Privacy Portal 重新申请一份副本。",
+        "如果原账号已经无法登录，同样可以直接走 OpenAI Privacy Portal 提交数据导出申请。"
+      ],
+      "tags": ["导出记录", "备份", "ZIP", "Privacy Portal", "数据导出"],
+      "sourceLabel": "OpenAI 官方文档：导出 ChatGPT 历史与数据",
+      "sourceUrl": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+      "xUrl": ""
+    }
+  ]
+}

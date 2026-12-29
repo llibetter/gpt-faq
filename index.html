@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT 使用问题与避坑手册 · @SiliconGooseX</title>
+  <meta name="description" content="持续更新的 ChatGPT / GPT 实用问题与避坑手册：额度与模型、账号登录、订阅支付、Projects 功能与隐私数据控制，逐条核对 OpenAI 官方文档。" />
+  <meta property="og:title" content="GPT 使用问题与避坑手册 · @SiliconGooseX" />
+  <meta property="og:description" content="持续更新的 ChatGPT 常见问题速查，支持关键词搜索、分类筛选与直达锚点。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAF8F4' stroke='%23E7E1D5'/%3E%3Cpath d='M16 7v7m-4.5-3.2a7 7 0 1 0 9 0' fill='none' stroke='%230F766E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gpt-faq-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v10"></path>
+            <path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path>
+          </svg>
+        </span>
+        <span id="brand-name">硅基大鹅</span>
+        <span class="brand-handle" id="brand-handle">@SiliconGooseX</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="nav-link" id="x-profile-link" href="https://x.com/SiliconGooseX" target="_blank" rel="noopener noreferrer">
+          <span>X 主页</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+          <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 class="hero-title" id="page-title">GPT 使用问题与避坑手册</h1>
+      <p class="hero-subtitle" id="page-subtitle">长期持续维护的 ChatGPT 常见问题速查，每条均核对 OpenAI 官方文档。遇到新坑或规则变化，欢迎到 X 置顶帖评论区留言。</p>
+      <div class="hero-meta">
+        <span class="meta-item">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>持续更新中</span>
+        </span>
+        <span class="meta-item" id="meta-count">收录 0 条问题</span>
+        <span class="meta-item" id="meta-updated">最近更新：—</span>
+      </div>
+      <div class="pinned-banner" id="pinned-banner" hidden>
+        <span>有新问题想补充，或者发现旧方案失效了？可以直接去 X 置顶合集帖评论区留言。</span>
+        <a class="pinned-banner-link" id="pinned-post-link" href="#" target="_blank" rel="noopener noreferrer">
+          前往 X 置顶帖
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="搜索与筛选">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </span>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="搜索报错提示、功能名或关键词（例如：Codex、绑卡、Custom GPT、Cloudflare）"
+          autocomplete="off"
+          aria-label="搜索问题"
+        />
+        <span class="search-kbd" id="search-kbd" aria-hidden="true">/</span>
+        <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索">清空</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="category-tabs" id="category-tabs" role="group" aria-label="按分类筛选"></div>
+        <div class="toolbar-right">
+          <button class="text-btn" id="toggle-all-btn" type="button">展开全部</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="result-bar" id="result-bar" aria-live="polite"></div>
+
+    <section class="faq-list" id="faq-list" aria-label="问题列表"></section>
+
+    <footer class="site-footer">
+      <div>由 <a id="footer-author-link" href="https://x.com/SiliconGooseX" target="_blank" rel="noopener noreferrer">@SiliconGooseX</a> 维护 · 规则随 OpenAI 更新动态修订</div>
+      <div class="footer-links">
+        <a id="footer-repo-link" href="https://github.com/llibetter/gpt-faq" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
