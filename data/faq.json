@@ -11,7 +11,7 @@
   },
   "categories": [
     { "id": "codex", "label": "Codex 与网络" },
-    { "id": "account", "label": "账号与登录" },
+    { "id": "account", "label": "账号与风控" },
     { "id": "billing", "label": "订阅与支付" },
     { "id": "features", "label": "功能与提效" }
   ],
@@ -41,6 +41,28 @@
       "tags": ["Codex", "timeout", "reconnecting", "系统代理", "config.toml"],
       "sourceLabel": "",
       "sourceUrl": "",
+      "xUrl": ""
+    },
+    {
+      "id": "risk-model-downgrade-luna",
+      "category": "account",
+      "title": "怀疑 GPT 降智 / 被路由到低级模型（luna）怎么检测与处理",
+      "summary": "可用 lm.ikale.io 检测是否被路由到 luna；命中属于服务端风控，折腾客户端或花钱买解封都没用，目前唯一可尝试的是登出所有设备并静置 2–3 天后重试。",
+      "badge": "风控",
+      "updatedAt": "2026-12-29",
+      "steps": [
+        "打开检测网址 https://lm.ikale.io/#/（可直接点下方「检测工具」按钮），检测当前是否被路由到低级模型。",
+        "如果检测到被路由到 luna，说明触发的是服务侧风控，和本地客户端、浏览器或缓存无关，无需再反复折腾客户端。",
+        "目前唯一可能解除风控的尝试：将账号从所有已登录设备彻底登出，静置 2–3 天后再重新登录重试。"
+      ],
+      "notes": [
+        "不要花钱买市面上 88、128 之类的「解封 / 解除降智」办法，基本都是智商税，解决不了服务侧风控。",
+        "命中风控后避免继续在多设备或不同客户端频繁重试，先彻底登出静置观察。"
+      ],
+      "tags": ["降智", "luna", "服务侧风控", "模型路由", "检测工具"],
+      "sourceBtnLabel": "打开检测工具",
+      "sourceLabel": "模型路由检测工具：lm.ikale.io",
+      "sourceUrl": "https://lm.ikale.io/#/",
       "xUrl": ""
     }
   ]

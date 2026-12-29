@@ -274,7 +274,7 @@
           ? `<a class="action-btn" href="${escapeHtml(item.xUrl)}" target="_blank" rel="noopener noreferrer">X 讨论楼</a>`
           : '';
         const sourceHtml = item.sourceUrl
-          ? `<a class="action-btn" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.sourceLabel || '查看官方文档')}">官方文档 ↗</a>`
+          ? `<a class="action-btn" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.sourceLabel || item.sourceBtnLabel || '查看链接')}">${escapeHtml(item.sourceBtnLabel || '官方文档')} ↗</a>`
           : '';
 
         return `
