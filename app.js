@@ -188,6 +188,18 @@
     const filtered = getFilteredItems();
     const total = state.data.items.length;
 
+    if (total === 0) {
+      els.resultBar.textContent = '';
+      els.toggleAllBtn.style.visibility = 'hidden';
+      els.faqList.innerHTML = `
+        <div class="empty-state">
+          <h3>内容持续收录中</h3>
+          <p>首批 GPT 使用问题正在整理上线，欢迎先收藏本页或关注 @SiliconGooseX 置顶帖。</p>
+        </div>
+      `;
+      return;
+    }
+
     if (state.query.trim() || state.category !== 'all') {
       els.resultBar.textContent = `显示 ${filtered.length} / ${total} 条结果`;
     } else {
